@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExRxAI | Fanghui Xiao</title>
+<meta name="description" content="Case study: ExRxAI, a cardiac rehab system with physician-confirmed prescriptions and on-device rep counting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Fanghui Xiao</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="research.html">Research</a>
+      <a href="Fanghui_Xiao_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-top">
+    <div class="wrap">
+      <div class="case-intro">
+        <a class="back" href="index.html#work">Back to all work</a>
+        <h1>ExRxAI</h1>
+        <p class="lead">A cardiac rehab system where the software drafts, a physician decides, and the tablet counts reps against each exercise’s movement rules. No plan reaches a patient without a physician’s sign-off.</p>
+      </div>
+      <aside class="summary" aria-label="Summary">
+        <h2>In 30 seconds</h2>
+        <dl>
+          <dt>Problem</dt><dd>Patients often exercise with no one checking their form, and physicians see little of their recovery between visits.</dd>
+          <dt>My role</dt><dd>Product manager and builder: PRD, clinical rules worked out with the partner physician, workflow design, development, testing. About 600 commits across two codebases since June 2026.</dd>
+          <dt>Evidence so far</dt><dd>1,602 automated tests passing. A staged test found three defects; two are fixed on a branch. In a recorded re-test I ran myself, four exercises counted every rep correctly.</dd>
+          <dt>Built with</dt><dd>Claude Code, Flutter, Google ML Kit, React, Fastify, PostgreSQL</dd>
+          <dt>Status</dt><dd><span class="chip hold">Pre-launch</span> no patient data yet; seeking a hospital pilot partner</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>The problem</h2>
+      <div class="prose">
+        <p><strong>Exercise is the medicine in cardiac rehab, and the dose matters:</strong> too little limits the benefit, too much adds risk. A physician can prescribe the right dose, but patients carry it out session after session, often with no one checking their form or able to say whether a symptom means they should stop. Between visits, physicians see only fragments of what patients did, so it’s hard to tell whose plan needs adjusting and who needs attention first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Users and permissions</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Patients</strong>, mostly older adults with reduced vision and little tablet experience, who need to know what to do today, when to stop, and when to seek emergency care.</li>
+          <li><strong>Physicians</strong>, who review training records and symptom reports, approve or adjust each plan, and need to see first who needs action.</li>
+          <li><strong>Research exports</strong> are done by physicians, for the patients they’re assigned to. Names are left out by default.</li>
+        </ul>
+        <p><strong>The server enforces these rules, not the screen.</strong> A patient’s tablet receives only a plan a physician approved. Every request is checked against who is assigned to that patient and logged; a physician without an assignment can’t see that the patient exists.</p>
+        <figure class="who-map" aria-label="ExRxAI users and permissions">
+          <div class="wm">
+            <div class="wm-card wm-patient"><b><span class="wm-av" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="15" cy="12" r="5"/><path d="M4.8 28.5a10.2 10.2 0 0 1 20.4 0"/><circle class="badge" cx="24.6" cy="23.6" r="5.6"/><path class="fillc" d="M24.6 26.6l-2.6-2.5a1.5 1.5 0 0 1 2.6-2 1.5 1.5 0 0 1 2.6 2z" stroke-width="0.8"/></svg></span>Patient</b><span>On a tablet. Gets only an approved plan.</span></div>
+            <div class="wm-link wm-l">
+              <p class="to-r">Reps, quality scores, symptom reports</p>
+              <p class="to-l">Approved plan, pauses</p>
+              <p class="wm-note">Video stays on the tablet</p>
+            </div>
+            <div class="wm-card wm-server"><em class="wm-tag">System</em><b><svg class="wm-ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/></svg>ExRxAI server</b><span>Every request is checked against who is assigned to each patient, and logged.</span></div>
+            <div class="wm-link wm-r">
+              <p class="to-r">Patient list, sorted by urgency</p>
+              <p class="to-l">Approve, adjust, pause, resume</p>
+            </div>
+            <div class="wm-docs"><p class="wm-group">Assigned physicians</p>
+              <div class="wm-card wm-doc"><b><span class="wm-av" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="15" cy="12" r="5"/><path d="M4.8 28.5a10.2 10.2 0 0 1 20.4 0"/><path class="fillc" d="M9.6 10.6c0-4.4 2.5-7 5.4-7s5.4 2.6 5.4 7z"/><path class="cut" d="M15 5.6v3.4M13.3 7.3h3.4"/></svg></span>Supervising physician</b><span>One per patient.</span></div>
+              <div class="wm-card wm-doc"><b><span class="wm-av" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="15" cy="12" r="5"/><path d="M4.8 28.5a10.2 10.2 0 0 1 20.4 0"/><path class="fillc" d="M9.6 10.6c0-4.4 2.5-7 5.4-7s5.4 2.6 5.4 7z"/><path class="cut" d="M15 5.6v3.4M13.3 7.3h3.4"/><circle class="badge" cx="24.6" cy="23.6" r="5.6"/><path d="M24.6 21v2.8l1.8 1.1"/></svg></span>Covering physicians</b><span>Assigned per patient. Same rights until the assignment ends.</span></div>
+            </div>
+            <div class="wm-link wm-d"><p class="to-d">Assigned patients only</p></div>
+            <div class="wm-card wm-research"><b><span class="wm-av" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="22" rx="2.5"/><path d="M11 21v-4M16 21v-7M21 21v-5"/></svg></span>Research export</b><span>Research codes by default. Names need an extra, logged confirmation.</span></div>
+          </div>
+          <figcaption>Physicians are in yellow.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Scope</h2>
+      <div class="prose">
+        <p><strong>Version one covers the full clinical loop:</strong> assessment, a drafted plan, physician approval, guided training with symptom checks, physician review of the records, and reassessment.</p>
+        <p><strong>Hospital first, home later.</strong> Home training is the goal, but the first pilot is planned on hospital iPads that patients share on site, so rep counting and the physician approval workflow can be validated in a controlled setting before training moves home. That setting shaped three choices:</p>
+        <ul>
+          <li><strong>Shared tablets:</strong> each patient logs in separately, and their data is kept apart on the device.</li>
+          <li><strong>No text messages on the hospital network:</strong> the physician hands each patient a one-time login code in person. At home, patients can log in with a code sent to their phone.</li>
+          <li><strong>Unreliable Wi-Fi:</strong> the tablet keeps the latest approved plan, so training runs offline and records upload when the connection returns. New plans, approvals, and pauses need a connection to arrive.</li>
+        </ul>
+        <p><strong>Out of scope on purpose:</strong></p>
+        <ul>
+          <li>Delivering a plan without a physician. The system drafts; nothing reaches a patient until a physician approves it.</li>
+          <li>Acting as an emergency channel. For warning symptoms, the tablet tells patients to seek care or call emergency services; it doesn’t contact anyone for them.</li>
+          <li>Connecting to the hospital’s record system. Version one doesn’t integrate with it; assessments are entered in ExRxAI.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec wide">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="flow2" aria-label="ExRxAI workflow">
+        <p class="phase-label">Assess and prescribe</p>
+        <ol class="phase">
+          <li><span class="who">Patient</span><b>Baseline assessment</b><span class="desc">A questionnaire and an exercise test.</span></li>
+          <li><span class="who">System</span><b>Risk stratification</b><span class="desc">Rules the partner physician provided. A missing value doesn’t count toward the rating; it’s listed for the physician to judge.</span></li>
+          <li><span class="who">System</span><b>Draft exercise prescription</b><span class="desc">Drafted only after a physician accepts the risk rating or overrides it with a reason. The patient doesn’t see it yet.</span></li>
+          <li class="human"><span class="who">Physician</span><b>Review and approval</b><span class="desc">Reviews and edits the draft, then approves it.</span></li>
+        </ol>
+        <p class="phase-bridge">The approved plan goes to the patient’s tablet</p>
+        <p class="phase-label">Train and review</p>
+        <ol class="phase">
+          <li><span class="who">Patient, every session</span><b>Pre-session symptom check</b><span class="desc">Asks about cardiac warning signs.</span>
+            <div class="br"><span class="br-go">None: on to step 6</span><span class="br-stop">Any: training pauses and the physician sees a report</span></div></li>
+          <li><span class="who">Patient and tablet</span><b>Guided exercise</b><span class="desc">Counts reps with exercise-specific movement rules.</span>
+            <div class="br"><span class="br-stop">Feeling unwell: one tap stops the session, records a report, and pauses training</span></div></li>
+          <li class="human"><span class="who">Physician</span><b>Progress review</b><span class="desc">Reviews records and symptom reports, and resumes paused training.</span></li>
+          <li class="loop"><b>Next round</b>
+            <div class="br"><span>Adjust the dose: a new draft from the current plan, back to step 4</span><span>New tests needed: reassessment, back to step 1</span></div></li>
+        </ol>
+        <p class="steps-key">Yellow steps are physician decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Key decisions</h2>
+      <div class="decisions">
+        <p class="shots-hint">Screenshots are from a development build with fictional test patients. The interface runs in English or Chinese.</p>
+        <article class="decision">
+          <div>
+            <h3>Keep prescriptions in draft until a physician approves them</h3>
+            <p>The risk level and draft prescription come from a formula the partner physician provided, a general method that fits most patients but can’t know what a patient’s own physician knows. So the system does the calculation, saving the physician most of the time a prescription takes, and the physician makes the call. The formula isn’t AI yet, on purpose: without enough data, a model could be wrong in ways no one could check. So the formula calculates, the physician decides, and every override is recorded with its reason. Those overrides are the data a future model will have to beat. Today the product’s one AI model does perception, tracking body movement on the tablet. The server enforces the approval step: in scripted checks against the running API, a patient couldn’t see or edit a draft, an unassigned physician couldn’t confirm it, and a confirmed plan couldn’t be altered.</p>
+          </div>
+          <div class="cost"><b>Trade-off</b><p>Approval adds work for physicians. A single primary action for each review state keeps the process focused.</p></div>
+        <figure class="decision-shot"><img src="images/exrxai-risk.jpg" alt="Patient page showing assessments on the left and a risk card on the right where the physician overrode the system's suggestion; the clinical criteria are blurred" width="800" height="512" loading="lazy"><figcaption>Risk card. The system had data for only one criterion and suggested low risk. It lists the rest as missing instead of treating them as normal. The physician overrode the level to moderate and recorded why. Clinical criteria are blurred.</figcaption></figure>
+        </article>
+        <article class="decision">
+          <div>
+            <h3>When a rule changes, recompute before anyone signs</h3>
+            <p>The first version of one risk rule was so broad that nearly every rehab patient came out high risk. In October I narrowed it, citing published cardiac rehab guidelines. Testing then showed the database still held levels computed under the old rule, so a physician could approve a “low-risk” plan attached to a “high-risk” record. Now a rule change recomputes every stored level, as a new record, and the physician re-confirms before prescribing.</p>
+          </div>
+          <div class="cost"><b>Trade-off</b><p>Physicians look again at patients whose level moved. Built and tested on a branch, not yet merged.</p></div>
+        </article>
+        <article class="decision">
+          <div>
+            <h3>Check symptoms before every session, and stop in one tap during it</h3>
+            <p>Before every session, including a second one the same day, patients answer a required question about warning symptoms such as chest pain or dizziness. A reported symptom pauses training, and only a physician can resume it; the server rejects a resume sent from the tablet. During training, a “Stop · I feel unwell” button ends the session at once, with no confirmation step, and opens a report that already names the exercise.</p>
+          </div>
+          <div class="cost"><b>Trade-off</b><p>Repeated checks add friction, but a check at the start of the day can’t account for changes between sessions. A one-tap stop can be pressed by accident; a lost session costs less than a missed warning sign.</p></div>
+        <figure class="decision-shot"><img src="images/exrxai-prescription.jpg" alt="Patient page showing a training calendar, a symptom report acknowledged by the physician, and the active exercise prescription, with dose details blurred" width="800" height="512" loading="lazy"><figcaption>Prescription in force, with the test result it rests on, and a symptom report the physician acknowledged three minutes after it arrived. Dose details are blurred.</figcaption></figure>
+        </article>
+        <article class="decision">
+          <div>
+            <h3>Sort the patient list by what needs a physician</h3>
+            <p>The workbench groups patients into <em>Needs action</em> (paused, a recent symptom, or new information waiting), <em>Needs attention</em> (no sync for 3 days, reassessment due, or fewer than half the prescribed days trained), and <em>No to-dos</em>. Fixed rules can miss things, and testing found one: a test patient’s heart-function value dropped enough to change their risk level, the system re-rated them, and the list still showed “no reminders.” A questionnaire change now counts as new information.</p>
+          </div>
+          <div class="cost"><b>Trade-off</b><p>A problem the rules don’t cover won’t raise a flag, so each rule gets a test case both tablet and server must pass. This fix is also awaiting merge.</p></div>
+        <figure class="decision-shot"><img src="images/exrxai-workbench.jpg" alt="Physician workbench listing six test patients in groups, with badges such as no data for 43 days and reassessment 24 days overdue" width="800" height="493" loading="lazy"><figcaption>Workbench. Patients are grouped by what needs the physician. Three sit under “Needs attention”: no data for 43 days, a reassessment 24 days overdue, and 0 of 4 prescribed days trained last week.</figcaption></figure>
+        </article>
+        <article class="decision">
+          <div>
+            <h3>Count only what the tracking can be trusted to count</h3>
+            <p>Each of the 21 exercises has movement criteria set by the prescription, such as joint angle or hold time. Reps that miss them aren’t counted, with a recorded reason and spoken feedback. Pose tracking runs on the tablet, and video never leaves it. Where a setup change fixed tracking, I changed the product: high knees missed 4 or 5 reps in 10 when the patient faced the tablet, so the spoken setup prompt now asks them to stand at a 45-degree angle. Where tracking couldn’t be trusted, I cut scope: after five rounds of on-device testing, heel-raise counts still drifted with camera position, so I shelved the exercise. Five exercises with no quality score yet are left out of the trend line rather than shown as perfect.</p>
+          </div>
+          <div class="cost"><b>Trade-off</b><p>Strict counting can feel discouraging, and physicians lose an exercise they asked for. In exchange, every number on their screen is one the system can stand behind.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Validation so far</h2>
+      <div class="prose">
+        <p><strong>How I’d judge it.</strong> The patient registry already reports three things for each program:</p>
+        <ul>
+          <li><strong>Completion:</strong> training days completed divided by prescribed days, over the program’s finished weeks.</li>
+          <li><strong>Exercise capacity:</strong> change from the first to the final assessment, with different tests converted to one common unit.</li>
+          <li><strong>Symptom reports and physician-ordered pauses:</strong> tracked for safety, not scored as success. More reports can mean patients are reporting more readily.</li>
+        </ul>
+        <p>A pilot would give these their first real-use numbers. Without a comparison group, it couldn’t show that the product caused a change. Until then, the evidence below shows whether the system works as designed.</p>
+        <p><strong>Software checks.</strong> 1,602 automated tests passed in a full run on October 19, 2026. Because training works offline, the tablet and the server both apply the status rules, and shared test cases make sure they reach the same result. A staged test found three defects: I checked every clinical number in the PRD against the code, then ran 61 scripted checks against the live API, some with timestamps shifted to simulate weeks passing. Two defects are described above. The third is open: a physician’s pause reaches the tablet, but a training page that is already open doesn’t update. A pause is meant to stop training at once, so this must be fixed and retested before a pilot.</p>
+        <p><strong>Counting, tested by me.</strong> I tested each exercise on the iPad as I built it and moved on only when it counted correctly, but those checks weren’t logged. So I re-ran four of the 21 exercises on the test iPad in ordinary home lighting and recorded the counts: sit-to-stand, arm curls, side leg raises, and high knees. Each got at least ten reps, two or three of them deliberately below standard, at speeds up to the fastest pace I could keep. All four counted every valid rep and none of the substandard ones. High knees got there only after the change to a 45-degree stance; during development, facing the camera, 4 or 5 reps in 10 were miscounted.</p>
+        <p><strong>Still to validate.</strong> The re-test was one person, one device, one room, and I am not a cardiac rehab patient. No miscounts in a small sample doesn’t mean they can’t happen. The other 17 exercises were checked during development but not re-tested with recorded counts. Before a pilot, a written protocol needs to run with other people, including older adults: ten reps to standard, five below standard, and three too fast for the exercise’s rules, which either reject such a rep or lower its quality score. The acceptance threshold, agreed with the partner physician: at most one valid rep in ten missed, and no below-standard rep counted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>What I learned</h2>
+      <div class="prose">
+        <p><strong>A correct rule isn’t enough.</strong> The defects that mattered sat around the rules, not in them: a screen that didn’t consult a rule, and a stored risk level that outlived the rule that produced it. Each needed its own fix. The tablet and the server each keep their status rules in one place, read the same rule settings, and must pass the same test cases. On a branch awaiting merge, a rule change recomputes stored levels as new records, so the history is kept and an outdated level can’t be approved.</p>
+        <p><strong>No data doesn’t mean no training.</strong> During testing, a changed network address twice left training records sitting on the test iPad, for five days and then three, before I noticed. A flag can’t restore a sync, and it can’t tell a patient who skipped training from a tablet that couldn’t upload. What it can do is make data freshness visible: the workbench shows how long it has been since each patient’s last data, and the tablet tells patients when their records haven’t reached their physician.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Before a pilot</h2>
+      <div class="prose">
+        <p>Before this system is ready for a hospital pilot, four conditions need to be met.</p>
+        <ul>
+          <li><strong>Rules confirmed:</strong> the partner physician has confirmed how unresolved cases are handled, such as a patient with most risk data missing, and each rule has a test case the tablet and the server pass.</li>
+          <li><strong>Pauses verified:</strong> a physician’s pause stops training on a page that is already open and on an idle tablet, the physician can see whether a pause has reached the tablet, and what an offline tablet allows is agreed with the physician and tested.</li>
+          <li><strong>Recoverable deployment:</strong> a deployment environment the hospital approves, with a backup actually restored in a drill. There are no backups today, which alone rules out real patient data.</li>
+          <li><strong>Pilot requirements settled:</strong> agree with the pilot hospital on data handling, access, and retention, and on the approval and regulatory path, and complete what they require before any patient is enrolled. Already in place: the tablet uploads structured results, never video; records are append-only; and every access is logged.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Where AI comes next</h2>
+      <div class="prose">
+        <p><strong>AI earns each new job by evidence.</strong> The first two candidates keep a physician checking every output, and each must pass a proposed test before it enters the workflow.</p>
+        <div class="next-grid">
+          <div class="next-card">
+            <span class="when">First · physician confirms every value</span>
+            <b>Read test reports</b>
+            <p>Pull values that already appear in test and discharge reports, each shown beside its source, for the physician to confirm. The aim is fewer values typed by hand or left off the risk card; it can’t supply what a report doesn’t contain. Where the model runs is a deployment condition to settle with the hospital.</p>
+            <p class="gate"><strong>Proposed test:</strong> values, units, dates, and sources match the physician’s own reading of the same reports.</p>
+          </div>
+          <div class="next-card">
+            <span class="when">First · physician reviews every summary</span>
+            <b>A weekly summary per patient</b>
+            <p>A few sentences on training, movement quality, and symptoms. Every statement links to the records behind it, and missing data is labeled as missing. A template could cover counts and rates; AI is worth adding only if it connects records in ways that save the physician reading.</p>
+            <p class="gate"><strong>Proposed test:</strong> every statement is supported, nothing important is left out, and review takes less time than with a plain template.</p>
+          </div>
+          <div class="next-card stays">
+            <span class="when">Always</span>
+            <b>Stays with the physician</b>
+            <p>Approving or changing a plan, pausing or resuming training, and acknowledging symptom reports. Fixed rules can pause training or group patients, as described above. An AI model never approves, changes, or resumes anything, and never hides a symptom report.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-case">
+    <div class="wrap"><span class="kicker">Next case study</span><br><a href="inlicense.html">InLicense: AI research that waits for a person to decide</a></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Fanghui Xiao</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+<script>
+/* Open case pages at the top, even inside an embedding frame that keeps its scroll position. */
+if (!location.hash) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('load', function () { document.documentElement.scrollIntoView({ block: 'start' }); window.scrollTo(0, 0); });
+}
+</script>
+<script>
+/* Section menu: built from each case-study section's heading. */
+(function () {
+  var secs = [].slice.call(document.querySelectorAll('section.case-sec')).filter(function (s) { return s.querySelector('h2'); });
+  var top = document.querySelector('.case-top');
+  if (secs.length < 3 || !top) return;
+  document.body.classList.add('has-toc');
+  var bar = document.createElement('nav');
+  bar.className = 'toc-bar'; bar.setAttribute('aria-label', 'On this page');
+  bar.innerHTML = '<div class="wrap"><div class="toc-row"><span class="toc-label">On this page</span><button type="button" class="toc-btn" aria-expanded="false"><span class="toc-cur"></span><span class="toc-caret" aria-hidden="true">&#9662;</span></button></div><ul class="toc-list"></ul></div><span class="toc-progress" aria-hidden="true"></span>';
+  var btn = bar.querySelector('.toc-btn'), cur = bar.querySelector('.toc-cur'), list = bar.querySelector('.toc-list'), prog = bar.querySelector('.toc-progress');
+  var links = secs.map(function (s) {
+    var t = s.querySelector('h2').textContent.trim();
+    if (!s.id) s.id = t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + s.id; a.textContent = t; li.appendChild(a); list.appendChild(li);
+    a.addEventListener('click', function () { setOpen(false); });
+    return a;
+  });
+  document.body.appendChild(bar);
+  function setOpen(o) { bar.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.addEventListener('click', function () { setOpen(!bar.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
+  function update() {
+    var show = top.getBoundingClientRect().bottom < 0;
+    bar.classList.toggle('show', show);
+    if (!show) setOpen(false);
+    var idx = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < 120) idx = i; });
+    cur.textContent = links[idx].textContent;
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
