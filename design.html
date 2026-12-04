@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design system | Fanghui Xiao</title>
+<meta name="description" content="The design system behind Fanghui Xiao's portfolio: colours that carry meaning, two typefaces, and the components the case studies are built from.">
+<meta property="og:title" content="Design system | Fanghui Xiao">
+<meta property="og:description" content="The design system behind Fanghui Xiao's portfolio: colours that carry meaning, two typefaces, and the components the case studies are built from.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fanghuixiao.github.io/design.html">
+<meta property="og:image" content="https://fanghuixiao.github.io/images/og-image-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fanghui Xiao: I build AI products that get work done—and know when to ask a person.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Fanghui Xiao</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="research.html">Research</a>
+      <a href="Fanghui_Xiao_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-top">
+    <div class="wrap">
+      <div class="case-intro">
+        <a class="back" href="index.html#work">Back to all work</a>
+        <h1>Design system</h1>
+        <p class="lead">The rules behind this site: colours that carry meaning, two typefaces, and the handful of components every case study is built from.</p>
+      </div>
+      <aside class="summary" aria-label="Design system summary">
+        <h2>At a glance</h2>
+        <dl>
+          <dt>Colour</dt><dd>16 tokens; yellow, green and purple each carry one meaning</dd>
+          <dt>Type</dt><dd>Bricolage Grotesque for headings and numbers, Figtree for text</dd>
+          <dt>Scales</dt><dd>11 text styles, 8 spacing steps, 6 corner radii</dd>
+          <dt>Components</dt><dd>Case summary, step flow, decision card, stat figure, status chip, buttons, section menu</dd>
+          <dt>Source</dt><dd>One <code>:root</code> block in <a href="styles.css">styles.css</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>How it was made</h2>
+      <div class="prose">
+        <p>I built this site with AI, page by page, through rounds of reviewer feedback. I didn’t design a system first. Once the pages settled, I extracted one from what the site actually rendered, wrote down what each colour means, and used those rules to clean the site up.</p>
+        <p>The audit found three stacked layers of styles, colours and corner sizes typed in by hand, and one diagram where yellow meant something different. The styles now come from a single set of tokens, and the colour rule was written to match how the site uses yellow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Colour</h2>
+      <div class="prose">
+        <p><strong>Yellow means people review or decide.</strong> The site is about AI that does the work and a person who checks it, so the colour follows the same line. In every diagram, the yellow steps are the human ones, and a key line says who: “Yellow steps are physician decisions.” Outside diagrams, yellow marks the homepage evidence band, where you are in a page, and what you can press.</p>
+        <div class="ds-swatches" aria-label="Colours that carry meaning">
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--hold-fill)"></span><b>hold-fill</b><code>#ffc933</code><span>The signature yellow: the strongest human checkpoint, the selected item, the reading-progress line</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--hold-wash)"></span><b>hold-wash</b><code>#fff1c4</code><span>Fill of steps and cards where people review or decide</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--hold)"></span><b>hold</b><code>#7d5600</code><span>Text and borders on yellow; “Pre-launch” status</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--go)"></span><b>go</b><code>#0a7a55</code><span>Live, confirmed or passed; never used for buttons</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--demo)"></span><b>demo</b><code>#7b3fc4</code><span>Demo or fictional material</span></div>
+        </div>
+        <div class="ds-swatches ds-ground" aria-label="Ground and text colours">
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--paper)"></span><b>paper</b><code>#fffbf2</code><span>Page</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--surface)"></span><b>surface</b><code>#ffffff</code><span>Cards</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--sand)"></span><b>sand</b><code>#f4ebdc</code><span>Quiet ground; system cards in diagrams</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--ink)"></span><b>ink</b><code>#2b2320</code><span>Text and primary buttons, 14.9:1 on paper</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--ink-soft)"></span><b>ink-soft</b><code>#5e534c</code><span>Secondary text, 7.2:1 on paper</span></div>
+          <div class="ds-sw"><span class="ds-chip" style="background:var(--rule)"></span><b>rule</b><code>#eadfcb</code><span>Hairline borders</span></div>
+        </div>
+        <p class="ds-note">Every text pair meets WCAG AA contrast, and colour never carries meaning alone: chips say their status in words, and every diagram has a key line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Type</h2>
+      <div class="prose">
+        <div class="ds-type">
+          <div><span class="ds-label">Bricolage Grotesque · display</span><p class="ds-display">Count only what the tracking can be trusted to count</p><p class="ds-num">116</p></div>
+          <div><span class="ds-label">Figtree · text</span><p class="ds-text">Every number carries its unit, period and source. Plans are labeled “Proposed test”, never written as results.</p></div>
+        </div>
+        <p class="ds-note">Headings run from 4.6rem page titles down to 1.25rem card titles, with tight tracking; case-study prose is 1.08rem at 1.65 line height.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec wide">
+    <div class="wrap">
+      <h2>Components</h2>
+      <div class="prose">
+        <p>These are the live components, rendered by the same stylesheet as the case studies.</p>
+
+        <p class="ds-label">Status chips and buttons</p>
+        <div class="ds-row">
+          <span class="chip go">Live since Nov 2025</span>
+          <span class="chip hold">Pre-launch</span>
+          <a class="btn btn-go" href="index.html#work">View projects</a>
+          <a class="btn btn-line" href="Fanghui_Xiao_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        </div>
+
+        <p class="ds-label">Step flow</p>
+        <div class="flow2">
+          <ol class="phase">
+            <li><span class="who">AI</span><b>Takes the first pass</b><span class="desc">Researches, counts, and drafts.</span></li>
+            <li><span class="who">AI</span><b>Shows its evidence</b><span class="desc">Every claim sits beside its source.</span></li>
+            <li class="human"><span class="who">Person</span><b>Reviews and decides</b><span class="desc">Nothing goes out without approval.</span></li>
+            <li><span class="who">System</span><b>Logs the decision</b><span class="desc">So the next round can learn from it.</span></li>
+          </ol>
+          <p class="steps-key">Yellow steps are where a person reviews or decides.</p>
+        </div>
+
+        <p class="ds-label">Stat figures</p>
+        <div class="figures two">
+          <div class="figure-n"><strong>34 min</strong><span>unattended, to screen 18 real candidates</span></div>
+          <div class="figure-n"><strong>18</strong><span>courses delivered, eight of them live</span></div>
+        </div>
+
+        <p class="ds-label">Decision card, with its trade-off</p>
+        <article class="decision ds-decision">
+          <div>
+            <h3>Keep prescriptions in draft until a physician approves them</h3>
+            <p>Every key decision is written as an instruction, explained with a concrete example, and followed by what it cost.</p>
+            <div class="cost"><b>Trade-off</b><p>Approval adds work for physicians. A single primary action for each review state keeps the process focused.</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <div class="wrap">
+      <h2>Still open</h2>
+      <div class="prose">
+        <ul>
+          <li>The primary button class is still named <code>btn-go</code>, though it renders in ink: green is for status only.</li>
+          <li>Older spacing values are uneven; new work uses an eight-step scale from 4 to 64px.</li>
+          <li>A few rules are defined twice, with a later one overriding the first. They come out when those pages are next reworked.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Fanghui Xiao</span>
+    <span class="foot-links"><a href="index.html">Home</a><a href="research.html">Research and publications</a></span>
+  </div>
+</footer>
+</body>
+</html>
