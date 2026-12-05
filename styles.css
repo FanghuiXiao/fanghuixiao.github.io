@@ -1,15 +1,15 @@
 /*
   Fanghui Xiao portfolio styles.
   Tokens live in the single :root block below and follow the "Fanghui Xiao Portfolio" design system.
-  Colour meanings: yellow (hold-*) = people review or decide; also the brand accent (homepage claims band) and
+  Color meanings: yellow (hold-*) = people review or decide; also the brand accent (homepage claims band) and
   the marker for where you are / what you can press;
   green (go) = live or confirmed; purple (demo) = demo or fictional material.
   Type: Bricolage Grotesque (--display) for headings and numbers; Figtree (--sans) for text.
-  Use the tokens for new work; avoid hard-coded colours and radii.
+  Use the tokens for new work; avoid hard-coded colors and radii.
 */
 /* Design tokens: Fanghui Xiao Portfolio design system (one source; see the design system artifact) */
 :root {
-  /* colour */
+  /* color */
   --paper: #fffbf2;
   --surface: #ffffff;
   --sand: #f4ebdc;
@@ -373,8 +373,8 @@ figcaption { font-size: var(--t-sm); color: var(--ink-soft); margin-top: 8px; }
 
 /* ==========================================================================
    Revision, Nov 2026
-   - Colour carries meaning only: amber = a person decides, green = confirmed.
-     Links and buttons are ink, so the two semantic colours stay legible.
+   - Color carries meaning only: amber = a person decides, green = confirmed.
+     Links and buttons are ink, so the two semantic colors stay legible.
    - Home hero: the statement is the headline; the method diagram is the visual.
    - One featured case, two compact ones. Larger numbers.
    ========================================================================== */
